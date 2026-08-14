@@ -1,19 +1,57 @@
 ﻿@{
-    ViewData["Title"] = "TechChallenge";
-    var teste = "Ola, bem vindo";
+    ViewData["Title"] = "Início";
 }
 
-<div class="container text-center mt-5">
-    <h1 class="display-4 fw-bold">@teste</h1>
-    <p class="lead text-muted">Plataforma de Projetos e Inovação Estudantil</p>
+<section class="hero">
 
-    <hr class="my-4"/>
+    <span class="hero-badge">
+        Plataforma de Projetos e Inovação Estudantil
+    </span>
 
-    <p class="fs-5">O lugar onde suas ideias viram projetos reais</p>
+    <h1>TechChallenge</h1>
 
-    <ul class="list-unstyled mt-4 fs-5">
-        <li>✅ Crie equipes e projetos</li>
-        <li>✅ Participe de desafios</li>
-        <li>✅ Ganhe pontos e suba no ranking</li>
-    </ul>
-</div>
+    <p>
+        Desenvolva ideias, organize equipes e acompanhe projetos
+        em um ambiente criado para transformar inovação em resultados.
+    </p>
+
+    <div class="mt-5">
+
+        <a asp-controller="Projetos"
+           asp-action="Index"
+           class="btn btn-primary btn-lg">
+
+            Explorar Projetos
+
+        </a>
+
+        <a asp-controller="Home"
+           asp-action="Privacy"
+           class="btn btn-light btn-lg ms-3">
+
+            Saiba mais
+
+        </a>
+
+    </div>
+
+</section>
+
+<section class="cards">
+
+    <div class="card-item">
+        <h3>Projetos</h3>
+        <p>Centralize e organize todos os projetos em um único ambiente.</p>
+    </div>
+
+    <div class="card-item">
+        <h3>Equipes</h3>
+        <p>Gerencie participantes, responsabilidades e colaboração.</p>
+    </div>
+
+    <div class="card-item">
+        <h3>Resultados</h3>
+        <p>Acompanhe indicadores e visualize a evolução dos desafios.</p>
+    </div>
+
+</section>

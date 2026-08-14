@@ -1,31 +1,312 @@
-html {
-  font-size: 14px;
+/* ==========================================
+   TechChallenge
+   Plataforma de Projetos e Inovação Estudantil
+========================================== */
+
+html{
+    font-size:16px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+body{
+
+    background:#e5ddc6;
+
+    color:#2F2F2F;
+
+    font-family:'Segoe UI',sans-serif;
+
+    margin:0;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+/* ---------------- NAVBAR ---------------- */
+
+.topbar{
+
+    background:#eeeae0;
+
+    border-bottom:1px solid #877856;
+
+    box-shadow:0 3px 18px rgba(255, 254, 254, 0.03);
+
+    padding:18px 0;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.logo{
+
+    color:#2F2F2F;
+
+    text-decoration:none;
+
+    font-size:30px;
+
+    font-weight:800;
+
+    letter-spacing:-1px;
 }
 
-body {
-  margin-bottom: 60px;
+.logo:hover{
+
+    color:#A77B35;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+nav a{
+
+    color:#656565;
+
+    margin-left:28px;
+
+    text-decoration:none;
+
+    font-weight:500;
+
+    transition:.25s;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+nav a:hover{
+
+    color:#c5b293;
+}
+
+/* ---------------- HERO ---------------- */
+
+.hero{
+
+    text-align:center;
+
+    padding:110px 0 90px;
+}
+
+.hero-badge{
+
+    display:inline-block;
+
+    background:#b4a276;
+
+    color:#ece5d9;
+
+    border:1px solid #E7D7AE;
+
+    padding:10px 22px;
+
+    border-radius:999px;
+
+    font-size:15px;
+
+    font-weight:600;
+}
+
+.hero h1{
+
+    margin:28px 0 22px;
+
+    font-size:78px;
+
+    font-weight:800;
+
+    letter-spacing:-3px;
+}
+
+.hero p{
+
+    max-width:720px;
+
+    margin:auto;
+
+    color:#707070;
+
+    font-size:22px;
+
+    line-height:1.8;
+}
+
+/* ---------------- BOTÕES ---------------- */
+
+.btn{
+
+    border-radius:14px;
+
+    padding:14px 34px;
+
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.btn-primary{
+
+    background:#2F2F2F;
+
+    border:none;
+}
+
+.btn-primary:hover{
+
+    background:#A77B35;
+}
+
+.btn-light{
+
+    background:white;
+
+    border:1px solid #D7D7D7;
+}
+
+.btn-light:hover{
+
+    border-color:#A77B35;
+
+    color:#A77B35;
+
+    background:white;
+}
+
+/* ---------------- CARDS ---------------- */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+    margin-bottom:90px;
+}
+
+.card-item{
+
+    background:white;
+
+    border:1px solid #ECE8E1;
+
+    border-radius:22px;
+
+    padding:45px;
+
+    text-align:center;
+
+    transition:.3s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.04);
+}
+
+.card-item:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#A77B35;
+
+    box-shadow:0 25px 45px rgba(0,0,0,.08);
+}
+
+.icon{
+
+    font-size:48px;
+
+    margin-bottom:22px;
+}
+
+.card-item h3{
+
+    font-size:28px;
+
+    margin-bottom:18px;
+
+    color:#2F2F2F;
+}
+
+.card-item p{
+
+    color:#777;
+
+    line-height:1.7;
+}
+
+/* ---------------- ABOUT ---------------- */
+
+.about{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:50px;
+
+    border:1px solid #ECE8E1;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.04);
+}
+
+.about h1{
+
+    font-size:50px;
+
+    margin-bottom:25px;
+}
+
+.about p{
+
+    color:#666;
+
+    line-height:1.9;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+footer{
+
+    margin-top:80px;
+
+    background:#FFFFFF;
+
+    border-top:1px solid #E7E4DD;
+
+    padding:45px;
+
+    text-align:center;
+}
+
+footer h5{
+
+    font-weight:700;
+}
+
+footer p{
+
+    color:#666;
+}
+
+footer small{
+
+    color:#999;
+}
+
+/* ---------------- RESPONSIVO ---------------- */
+
+@media(max-width:900px){
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+.hero{
+
+padding:70px 0;
+
+}
+
+.hero h1{
+
+font-size:54px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+}
+
 }

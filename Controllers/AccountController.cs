@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using TechChallenge.Models;
 
 namespace TechChallenge.Controllers;
@@ -65,9 +66,17 @@ public class AccountController : Controller
             // Adiciona Role ao usuário
             await _userManager.AddToRoleAsync(user,model.Role);
             // Login automático após cadastro
-            await _signInManager.SignInAsync(user,isPersistent: false);
+            if (User.IsInRole("Admin"))
+            {
+                // Se o usuário atual for Admin, volta para a lista de usuários
+                return RedirectToAction("Usuarios", "Admin");
+            }
+            else
+            {
+                await _signInManager.SignInAsync(user, isPersistent: false);
+                return RedirectToAction("Index", "Home");
+            }
 
-            return RedirectToAction("Index","Home");
         }
 
         foreach(var error in result.Errors)
@@ -127,6 +136,18 @@ public class AccountController : Controller
             {
                 return Redirect(model.ReturnUrl);
             }
+
+            // Se for Admin, redireciona para a página de usuários
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user != null)
+            {
+                var isAdmin = await _userManager.IsInRoleAsync(user, "Admin");
+                if (isAdmin)
+                {
+                    return RedirectToAction("Usuarios", "Admin");
+                }
+            }
+
             return RedirectToAction("Index","Home");
         }
 
@@ -141,6 +162,9 @@ public class AccountController : Controller
 
         return View(model);
     }
+
+
+
 
     // =====================================
     // POST: /Account/Logout

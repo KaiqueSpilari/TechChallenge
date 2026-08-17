@@ -36,7 +36,7 @@ namespace TechChallenge.Controllers
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (aluno == null)
             {
-                return NotFound();
+                return NotFound();  
             }
 
             return View(aluno);
